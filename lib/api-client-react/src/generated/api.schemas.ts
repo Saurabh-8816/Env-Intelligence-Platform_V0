@@ -8,3 +8,123 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface SuccessResponse {
+  success: boolean;
+}
+
+export type CurrentMetricsAqi = {
+  value: number;
+  status: string;
+  location: string;
+  pm25: number;
+  pm10: number;
+  no2: number;
+  co: number;
+};
+
+export type CurrentMetricsWater = {
+  ph: number;
+  do: number;
+  bod: number;
+  turbidity: number;
+  status: string;
+  location: string;
+};
+
+export interface CurrentMetrics {
+  aqi: CurrentMetricsAqi;
+  water: CurrentMetricsWater;
+  updatedAt: string;
+}
+
+export interface SensorReading {
+  id: number;
+  type: string;
+  location: string;
+  value: number;
+  parameter: string;
+  unit: string;
+  status: string;
+  recordedAt: string;
+}
+
+export type AqiPredictionsForecastItem = {
+  date: string;
+  aqi: number;
+  pm25: number;
+  pm10: number;
+  status: string;
+  confidence: number;
+};
+
+export interface AqiPredictions {
+  location: string;
+  model: string;
+  forecast: AqiPredictionsForecastItem[];
+}
+
+export type WaterPredictionsForecastItem = {
+  date: string;
+  ph: number;
+  do: number;
+  bod: number;
+  turbidity: number;
+  status: string;
+  confidence: number;
+};
+
+export interface WaterPredictions {
+  location: string;
+  model: string;
+  forecast: WaterPredictionsForecastItem[];
+}
+
+export interface Document {
+  id: number;
+  filename: string;
+  originalName: string;
+  fileSize: number;
+  uploadedAt: string;
+}
+
+export interface Alert {
+  id: number;
+  type: string;
+  severity: string;
+  title: string;
+  message: string;
+  location: string;
+  acknowledged: boolean;
+  createdAt: string;
+}
+
+export interface Conversation {
+  id: number;
+  title: string;
+  createdAt: string;
+}
+
+export interface Message {
+  id: number;
+  conversationId: number;
+  role: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface NewConversationBody {
+  title: string;
+  documentId?: number;
+}
+
+export type GetMetricsHistoryParams = {
+  /**
+   * aqi or water_quality
+   */
+  type?: string;
+  /**
+   * Number of days of history
+   */
+  days?: number;
+};

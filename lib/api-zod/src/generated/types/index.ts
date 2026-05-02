@@ -6,4 +6,19 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./alert";
+export * from "./aqiPredictions";
+export * from "./aqiPredictionsForecastItem";
+export * from "./conversation";
+export * from "./currentMetrics";
+export * from "./currentMetricsAqi";
+export * from "./currentMetricsWater";
+export * from "./document";
+export * from "./getMetricsHistoryParams";
 export * from "./healthStatus";
+export * from "./message";
+export * from "./newConversationBody";
+export * from "./sensorReading";
+export * from "./successResponse";
+export * from "./waterPredictions";
+export * from "./waterPredictionsForecastItem";

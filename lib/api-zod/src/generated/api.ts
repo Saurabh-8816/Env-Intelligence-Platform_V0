@@ -8,9 +8,189 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Get current environmental metrics
+ */
+export const GetCurrentMetricsResponse = zod.object({
+  aqi: zod.object({
+    value: zod.number(),
+    status: zod.string(),
+    location: zod.string(),
+    pm25: zod.number(),
+    pm10: zod.number(),
+    no2: zod.number(),
+    co: zod.number(),
+  }),
+  water: zod.object({
+    ph: zod.number(),
+    do: zod.number(),
+    bod: zod.number(),
+    turbidity: zod.number(),
+    status: zod.string(),
+    location: zod.string(),
+  }),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Get historical sensor readings
+ */
+export const GetMetricsHistoryQueryParams = zod.object({
+  type: zod.coerce.string().optional().describe("aqi or water_quality"),
+  days: zod.coerce.number().optional().describe("Number of days of history"),
+});
+
+export const GetMetricsHistoryResponseItem = zod.object({
+  id: zod.number(),
+  type: zod.string(),
+  location: zod.string(),
+  value: zod.number(),
+  parameter: zod.string(),
+  unit: zod.string(),
+  status: zod.string(),
+  recordedAt: zod.string(),
+});
+export const GetMetricsHistoryResponse = zod.array(
+  GetMetricsHistoryResponseItem,
+);
+
+/**
+ * @summary Get AQI predictions for next 7 days
+ */
+export const GetAqiPredictionsResponse = zod.object({
+  location: zod.string(),
+  model: zod.string(),
+  forecast: zod.array(
+    zod.object({
+      date: zod.string(),
+      aqi: zod.number(),
+      pm25: zod.number(),
+      pm10: zod.number(),
+      status: zod.string(),
+      confidence: zod.number(),
+    }),
+  ),
+});
+
+/**
+ * @summary Get water quality predictions
+ */
+export const GetWaterPredictionsResponse = zod.object({
+  location: zod.string(),
+  model: zod.string(),
+  forecast: zod.array(
+    zod.object({
+      date: zod.string(),
+      ph: zod.number(),
+      do: zod.number(),
+      bod: zod.number(),
+      turbidity: zod.number(),
+      status: zod.string(),
+      confidence: zod.number(),
+    }),
+  ),
+});
+
+/**
+ * @summary List uploaded EIA documents
+ */
+export const ListDocumentsResponseItem = zod.object({
+  id: zod.number(),
+  filename: zod.string(),
+  originalName: zod.string(),
+  fileSize: zod.number(),
+  uploadedAt: zod.string(),
+});
+export const ListDocumentsResponse = zod.array(ListDocumentsResponseItem);
+
+/**
+ * @summary Delete a document
+ */
+export const DeleteDocumentParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteDocumentResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List environmental alerts
+ */
+export const ListAlertsResponseItem = zod.object({
+  id: zod.number(),
+  type: zod.string(),
+  severity: zod.string(),
+  title: zod.string(),
+  message: zod.string(),
+  location: zod.string(),
+  acknowledged: zod.boolean(),
+  createdAt: zod.string(),
+});
+export const ListAlertsResponse = zod.array(ListAlertsResponseItem);
+
+/**
+ * @summary Acknowledge an alert
+ */
+export const AcknowledgeAlertParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const AcknowledgeAlertResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List conversations
+ */
+export const ListConversationsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.string(),
+});
+export const ListConversationsResponse = zod.array(
+  ListConversationsResponseItem,
+);
+
+/**
+ * @summary Create a new conversation
+ */
+export const CreateConversationBody = zod.object({
+  title: zod.string(),
+  documentId: zod.number().optional(),
+});
+
+/**
+ * @summary Delete a conversation
+ */
+export const DeleteConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteConversationResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary Get messages for a conversation
+ */
+export const GetConversationMessagesParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetConversationMessagesResponseItem = zod.object({
+  id: zod.number(),
+  conversationId: zod.number(),
+  role: zod.string(),
+  content: zod.string(),
+  createdAt: zod.string(),
+});
+export const GetConversationMessagesResponse = zod.array(
+  GetConversationMessagesResponseItem,
+);
