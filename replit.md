@@ -16,6 +16,20 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### env-intelligence-platform (React + Vite, previewPath: `/`)
+A professional, interactive system architecture diagram for the **Environmental Intelligence Platform** final year engineering project.
+
+- Renders all 5 architecture layers: Data Sources → ML Training Pipeline → Deployment & AI Services → Frontend → User Interaction
+- Shows the complete ML pipeline: Data Collection → Preprocessing → Feature Engineering → Train/Test Split → Model Training → Evaluation → Model Registry
+- Includes NLP/RAG sub-pipeline: PDF Extractor → Text Chunking → Embedding Generator → Vector DB → LLM Response Generator
+- Blue/green environmental color theme, white background, presentation-ready
+- Training pipeline vs. inference pipeline clearly separated in a summary bar at the bottom
+
+### api-server (Express 5, previewPath: `/api`)
+Shared REST API backend. Currently has a health check endpoint only.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

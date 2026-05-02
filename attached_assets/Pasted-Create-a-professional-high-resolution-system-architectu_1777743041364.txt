@@ -1,0 +1,110 @@
+Create a professional, high-resolution system architecture and event flow diagram for a software-only AI major project titled:
+
+"Environmental Intelligence Platform"
+
+Design style:
+- clean academic architecture diagram
+- white background
+- modern vector style
+- blue and green environmental color theme
+- clearly readable labels
+- suitable for final year engineering presentation
+- no clutter, well aligned
+
+IMPORTANT: The diagram must clearly show the FULL ML PIPELINE:
+Data Collection → Data Preprocessing → Model Training → Model Evaluation → Model Deployment → User Inference.
+
+--------------------------------
+SECTION 1 — DATA SOURCES (Bottom Layer)
+Include icons/boxes for:
+
+- CPCB Water Quality Dataset
+- OpenAQ Air Quality Dataset
+- Weather API
+- Environmental Regulations Corpus
+- User Uploaded EIA PDFs
+
+All arrows flowing upward to →
+
+--------------------------------
+SECTION 2 — DATA PROCESSING & TRAINING PIPELINE
+
+Show step-by-step pipeline:
+
+1. Data Ingestion Module
+2. Data Cleaning & Preprocessing
+3. Feature Engineering
+4. Train/Test Split
+5. Model Training
+   - Water Quality Model (LSTM/XGBoost)
+   - AQI Prediction Model
+6. Model Evaluation (Accuracy/Metrics)
+7. Model Registry / Saved Models
+
+Arrows flowing forward sequentially.
+
+Then arrow to →
+
+--------------------------------
+SECTION 3 — DEPLOYMENT & AI SERVICES
+
+Include:
+
+- FastAPI Backend Server
+- Authentication Service
+- Prediction Service
+- NLP/RAG Service
+
+From NLP/RAG Service branch include:
+
+- PDF Text Extractor
+- Text Chunking
+- Embedding Generator
+- Vector Database
+- LLM Response Generator
+
+--------------------------------
+SECTION 4 — FRONTEND LAYER
+
+Include:
+
+- React Web App / Android App
+- Dashboard UI
+- File Upload Interface
+- AI Chat Interface
+- Visualization Panel
+
+--------------------------------
+SECTION 5 — USER INTERACTION (Top Layer)
+
+Include:
+
+- User uploads EIA report
+- User views AQI/Water predictions
+- User asks environmental questions
+- User receives alerts and insights
+
+--------------------------------
+FLOW REQUIREMENTS
+
+- clear directional arrows everywhere
+- left-to-right logical flow
+- training pipeline separate from inference pipeline
+- label arrows like:
+  • "historical data"
+  • "trained model"
+  • "prediction request"
+  • "AI response"
+
+--------------------------------
+VISUAL QUALITY
+
+- enterprise-grade architecture look
+- consistent spacing
+- rounded boxes
+- professional icons
+- presentation-ready
+- single complete diagram
+- high detail but clean
+
+Output one complete polished architecture diagram.
