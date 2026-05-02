@@ -6,6 +6,11 @@ import documentsRouter from "./documents";
 import chatRouter from "./chat";
 import alertsRouter from "./alerts";
 import realdataRouter from "./realdata";
+import riverbasinRouter from "./riverbasin";
+import groundwaterRouter from "./groundwater";
+import industrialRouter from "./industrial";
+import carbonRouter from "./carbon";
+import noiseRouter from "./noise";
 
 const router: IRouter = Router();
 
@@ -16,5 +21,10 @@ router.use(documentsRouter);
 router.use(chatRouter);
 router.use(alertsRouter);
 router.use(realdataRouter);
+router.use(riverbasinRouter);
+router.use(groundwaterRouter);
+router.use(industrialRouter);
+router.use(carbonRouter);
+router.use(noiseRouter);
 
 export default router;
