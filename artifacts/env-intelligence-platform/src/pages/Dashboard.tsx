@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Wind, Droplets, AlertTriangle, TrendingUp, RefreshCw, MapPin, Clock } from "lucide-react";
+import { Wind, Droplets, AlertTriangle, TrendingUp, RefreshCw, MapPin, Clock, Thermometer, CloudRain, ExternalLink } from "lucide-react";
 import {
   RadialBarChart, RadialBar, ResponsiveContainer,
   LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend
@@ -79,11 +79,33 @@ function AqiGauge({ value, status }: { value: number; status: string }) {
   );
 }
 
+interface LiveData {
+  source: string; location: string; updatedAt: string;
+  aqi: { value: number; status: string; pm25: number; pm10: number; no2: number; co: number };
+  weather: { temperature: number; windSpeed: number; humidity: number; precipitation: number; description: string; weatherCode: number };
+}
+
+function weatherIcon(code: number) {
+  if (code === 0) return "☀️";
+  if (code <= 3) return "⛅";
+  if (code <= 49) return "🌫️";
+  if (code <= 67) return "🌧️";
+  if (code <= 77) return "❄️";
+  return "⛈️";
+}
+
 export default function Dashboard() {
   const { data: metrics, isLoading, refetch, isFetching } = useQuery<CurrentMetrics>({
     queryKey: ["current-metrics"],
     queryFn: () => fetch("/api/metrics/current").then(r => r.json()),
     refetchInterval: 30000,
+  });
+
+  const { data: live } = useQuery<LiveData>({
+    queryKey: ["live-data"],
+    queryFn: () => fetch("/api/realdata/live").then(r => r.json()),
+    refetchInterval: 600000,
+    staleTime: 300000,
   });
 
   const { data: aqiHistory } = useQuery<HistoryPoint[]>({
@@ -120,6 +142,49 @@ export default function Dashboard() {
         </button>
       </div>
 
+      {/* Live data banner */}
+      {live && (
+        <div style={{ display: "flex", gap: 12, marginBottom: 18, flexWrap: "wrap" }}>
+          {/* Live AQI strip */}
+          <div style={{ flex: 2, minWidth: 260, background: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)",
+            border: "1.5px solid #BFDBFE", borderRadius: 12, padding: "12px 16px",
+            display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ background: "#1D4ED8", borderRadius: 8, padding: "6px 10px", textAlign: "center" }}>
+              <div style={{ fontSize: 20, fontWeight: 900, color: "white", lineHeight: 1 }}>{live.aqi.value}</div>
+              <div style={{ fontSize: 8, color: "rgba(255,255,255,0.8)", fontWeight: 600 }}>LIVE AQI</div>
+            </div>
+            <div>
+              <div style={{ fontSize: 11.5, fontWeight: 700, color: "#1D4ED8" }}>
+                🌐 Open-Meteo Live · {live.location}
+              </div>
+              <div style={{ fontSize: 11, color: "#3B82F6", marginTop: 2 }}>
+                PM2.5: <strong>{live.aqi.pm25}</strong> µg/m³ &nbsp;·&nbsp;
+                PM10: <strong>{live.aqi.pm10}</strong> µg/m³ &nbsp;·&nbsp;
+                NO₂: <strong>{live.aqi.no2}</strong> ppb
+              </div>
+              <div style={{ fontSize: 10, color: "#93C5FD", marginTop: 2 }}>
+                Copernicus Atmosphere Monitoring Service · {new Date(live.updatedAt).toLocaleTimeString("en-IN")}
+              </div>
+            </div>
+          </div>
+          {/* Weather widget */}
+          <div style={{ flex: 1, minWidth: 200, background: "white", border: "1.5px solid #E2E8F0",
+            borderRadius: 12, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12,
+            boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+            <div style={{ fontSize: 30 }}>{weatherIcon(live.weather.weatherCode)}</div>
+            <div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: "#1e293b", lineHeight: 1 }}>
+                {live.weather.temperature}°C
+              </div>
+              <div style={{ fontSize: 10.5, color: "#64748b", marginTop: 2 }}>{live.weather.description}</div>
+              <div style={{ fontSize: 10, color: "#94a3b8", marginTop: 3 }}>
+                💨 {live.weather.windSpeed} km/h &nbsp;·&nbsp; 💧 {live.weather.humidity}%
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {isLoading ? (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 300 }}>
           <div style={{ fontSize: 14, color: "#94a3b8" }}>Loading metrics…</div>
@@ -138,17 +203,17 @@ export default function Dashboard() {
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
               <div style={{ background: "white", borderRadius: 14, padding: "20px 24px",
                 boxShadow: "0 1px 4px rgba(0,0,0,0.07)", border: "1px solid #E2E8F0" }}>
-                <AqiGauge value={metrics.aqi.value} status={metrics.aqi.status} />
+                <AqiGauge value={live?.aqi.value ?? metrics.aqi.value} status={live?.aqi.status ?? metrics.aqi.status} />
               </div>
-              <MetricCard title="PM2.5" value={metrics.aqi.pm25} unit="µg/m³" color="#3B82F6"
+              <MetricCard title="PM2.5" value={live?.aqi.pm25 ?? metrics.aqi.pm25} unit="µg/m³" color="#3B82F6"
                 icon={<Wind size={14} color="#3B82F6" />}
                 sublabel={`Safe: <12 µg/m³ (WHO)`} />
-              <MetricCard title="PM10" value={metrics.aqi.pm10} unit="µg/m³" color="#8B5CF6"
+              <MetricCard title="PM10" value={live?.aqi.pm10 ?? metrics.aqi.pm10} unit="µg/m³" color="#8B5CF6"
                 icon={<Wind size={14} color="#8B5CF6" />} sublabel="Safe: <45 µg/m³" />
-              <MetricCard title="NO₂" value={metrics.aqi.no2} unit="ppb" color="#F59E0B"
+              <MetricCard title="NO₂" value={live?.aqi.no2 ?? metrics.aqi.no2} unit="ppb" color="#F59E0B"
                 icon={<TrendingUp size={14} color="#F59E0B" />} sublabel="Standard: <53 ppb" />
-              <MetricCard title="CO" value={metrics.aqi.co} unit="ppm" color="#EF4444"
-                icon={<AlertTriangle size={14} color="#EF4444" />} sublabel="Standard: <35 ppm" />
+              <MetricCard title="CO" value={live?.aqi.co ?? metrics.aqi.co} unit="mg/m³" color="#EF4444"
+                icon={<AlertTriangle size={14} color="#EF4444" />} sublabel="Standard: <4 mg/m³" />
             </div>
           </div>
 

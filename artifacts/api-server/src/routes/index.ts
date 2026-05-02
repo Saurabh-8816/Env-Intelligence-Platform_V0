@@ -5,6 +5,7 @@ import predictionsRouter from "./predictions";
 import documentsRouter from "./documents";
 import chatRouter from "./chat";
 import alertsRouter from "./alerts";
+import realdataRouter from "./realdata";
 
 const router: IRouter = Router();
 
@@ -14,5 +15,6 @@ router.use(predictionsRouter);
 router.use(documentsRouter);
 router.use(chatRouter);
 router.use(alertsRouter);
+router.use(realdataRouter);
 
 export default router;

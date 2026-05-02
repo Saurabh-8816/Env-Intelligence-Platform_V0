@@ -75,6 +75,8 @@
     "zod": "catalog:"
   },
   "dependencies": {
-    "@workspace/integrations-openai-ai-react": "workspace:*"
+    "@types/leaflet": "^1.9.21",
+    "@workspace/integrations-openai-ai-react": "workspace:*",
+    "leaflet": "^1.9.4"
   }
 }

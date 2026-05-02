@@ -8,14 +8,19 @@ import Predictions from "@/pages/Predictions";
 import EIAChat from "@/pages/EIAChat";
 import Alerts from "@/pages/Alerts";
 import DataExplorer from "@/pages/DataExplorer";
-import { LayoutDashboard, TrendingUp, MessageSquare, Bell, BarChart2, Leaf } from "lucide-react";
-import { useState } from "react";
+import Compliance from "@/pages/Compliance";
+import EnvMap from "@/pages/EnvMap";
+import HealthAdvisory from "@/pages/HealthAdvisory";
+import { LayoutDashboard, TrendingUp, MessageSquare, Bell, BarChart2, Leaf, ShieldCheck, Map, HeartPulse } from "lucide-react";
 
 const queryClient = new QueryClient();
 
 const NAV = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
   { path: "/predictions", label: "Predictions", icon: TrendingUp },
+  { path: "/compliance", label: "Compliance", icon: ShieldCheck },
+  { path: "/map", label: "Env Map", icon: Map },
+  { path: "/health", label: "Health Advisory", icon: HeartPulse },
   { path: "/chat", label: "EIA Chat", icon: MessageSquare },
   { path: "/alerts", label: "Alerts", icon: Bell },
   { path: "/explorer", label: "Data Explorer", icon: BarChart2 },
@@ -94,7 +99,7 @@ function Sidebar() {
       {/* Footer */}
       <div style={{ padding: "12px 14px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
         <div style={{ fontSize: 9.5, color: "rgba(255,255,255,0.3)", lineHeight: 1.5 }}>
-          Powered by CPCB · OpenAQ · LSTM/XGBoost
+          Live: Open-Meteo · CPCB Standards
         </div>
       </div>
     </aside>
@@ -109,6 +114,9 @@ function Layout() {
         <Switch>
           <Route path="/" component={Dashboard} />
           <Route path="/predictions" component={Predictions} />
+          <Route path="/compliance" component={Compliance} />
+          <Route path="/map" component={EnvMap} />
+          <Route path="/health" component={HealthAdvisory} />
           <Route path="/chat" component={EIAChat} />
           <Route path="/alerts" component={Alerts} />
           <Route path="/explorer" component={DataExplorer} />
